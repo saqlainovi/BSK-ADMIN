@@ -1,0 +1,75 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information and roles",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique identifier for the user" },
+        "email": { "type": "string", "description": "Email address of the user" },
+        "displayName": { "type": "string", "description": "Full name of the user" },
+        "photoURL": { "type": "string", "description": "Profile picture URL" },
+        "designation": { "type": "string", "description": "Designation within the organization" },
+        "role": { "type": "string", "description": "Access level, e.g. Admin, Contributor" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Record creation timestamp" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "FileEntry": {
+      "title": "File Entry",
+      "description": "A single file registration entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique document ID" },
+        "si": { "type": "string", "description": "Three-digit padded serial number, e.g. 001" },
+        "openingDate": { "type": "string", "description": "Date when file was opened, e.g. 28.06.2026" },
+        "department": { "type": "string", "description": "Department code, e.g. BSK.ACC" },
+        "subject": { "type": "string", "description": "Subject or Accounts Head" },
+        "openingYear": { "type": "string", "description": "Opening year of the file" },
+        "responsiblePerson": { "type": "string", "description": "Name of the responsible person" },
+        "designation": { "type": "string", "description": "Designation of the responsible person" },
+        "fileName": { "type": "string", "description": "Generated unique file name" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Record creation timestamp" },
+        "createdBy": { "type": "string", "description": "UID of the creator" },
+        "createdByName": { "type": "string", "description": "Name of the creator" },
+        "createdByEmail": { "type": "string", "description": "Email of the creator" }
+      },
+      "required": ["si", "openingDate", "department", "subject", "openingYear", "fileName", "createdBy"]
+    },
+    "MemoEntry": {
+      "title": "Memo Entry",
+      "description": "A single memo registration entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique document ID" },
+        "si": { "type": "string", "description": "Three-digit padded serial number, e.g. 001" },
+        "openingDate": { "type": "string", "description": "Date when memo was opened, e.g. 28.06.2026" },
+        "department": { "type": "string", "description": "Department code, e.g. BSK.ACC" },
+        "subject": { "type": "string", "description": "Subject or Accounts Head" },
+        "receiver": { "type": "string", "description": "Name/Organization of the receiver" },
+        "responsiblePerson": { "type": "string", "description": "Name of the responsible person" },
+        "designation": { "type": "string", "description": "Designation of the responsible person" },
+        "memoNumber": { "type": "string", "description": "Generated unique memo number" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Record creation timestamp" },
+        "createdBy": { "type": "string", "description": "UID of the creator" },
+        "createdByName": { "type": "string", "description": "Name of the creator" },
+        "createdByEmail": { "type": "string", "description": "Email of the creator" }
+      },
+      "required": ["si", "openingDate", "department", "subject", "receiver", "memoNumber", "createdBy"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and permissions mapped by User UID"
+    },
+    "files/{fileId}": {
+      "schema": "FileEntry",
+      "description": "File entries registered in the system"
+    },
+    "memos/{memoId}": {
+      "schema": "MemoEntry",
+      "description": "Memo entries registered in the system"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "projectId": "bsk-cafe-erp",
+  "appId": "1:85313675181:web:60ca5d93664be4adb04b24",
+  "apiKey": "AIzaSyDf6Ae8kiO4QrZpG7MBuHTbWqUKCZ19O8E",
+  "authDomain": "bsk-cafe-erp.firebaseapp.com",
+  "firestoreDatabaseId": "memo",
+  "storageBucket": "bsk-cafe-erp.firebasestorage.app",
+  "messagingSenderId": "85313675181",
+  "measurementId": ""
+}
